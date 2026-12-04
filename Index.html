@@ -1,16 +1,124 @@
-Land Area Calculator
-Length (feet)
- 
-Width (feet)
- Calculate Area
-Result will appear here
-Asphalt Quantity Calculator
-Road Length (meters)
- 
-Road Width (meters)
- 
-Thickness (mm)
- 
-2.35
- Calculate Asphalt
-Result will appear here
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b32">
+<title>Sohail Construction & Surveying</title>
+<style>
+:root{--green:#123b32;--green2:#17634d;--bg:#f2f5f3;--card:#fff;--ink:#17231f;--muted:#68756f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123b32,#23775a);color:white;padding:24px 18px 20px;border-radius:0 0 22px 22px}
+header h1{font-size:23px;margin:0 0 7px}header p{margin:0;color:#dcece5;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+nav button,.toolbtn{border:0;border-radius:12px;padding:13px;background:#fff;color:var(--green);font-weight:700;box-shadow:0 2px 7px #00000010}
+nav button.active,.primary{background:var(--green2);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 2px 9px #0000000c}
+h2{font-size:18px;margin:2px 0 12px;color:var(--green)}h3{font-size:15px;margin:0 0 12px;color:var(--green)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#394840}
+input,select{width:100%;padding:12px;border:1px solid #d4ddd8;border-radius:9px;background:white;font-size:16px}
+button.calc{width:100%;border:0;border-radius:9px;padding:13px;margin-top:12px;background:var(--green2);color:white;font-weight:700;font-size:15px}
+.result{margin-top:12px;padding:12px;background:#eaf4ef;border-radius:9px;color:#124b38;font-weight:700;line-height:1.6;display:none;overflow-wrap:anywhere}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(min-width:600px){nav{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>SOHAIL CONSTRUCTION</h1><p>Construction & Surveying Professional Calculators</p></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-tab="area">Land Area</button>
+<button data-tab="asphalt">Asphalt</button>
+<button data-tab="concrete">Concrete</button>
+<button data-tab="brick">Bricks</button>
+<button data-tab="road">Road Level</button>
+<button data-tab="convert">Unit Converter</button>
+</nav>
+
+<section id="area" class="panel active">
+<div class="card"><h2>Land Area Calculator</h2>
+<label>Length (feet)</label><input id="al" type="number" min="0" step="any" placeholder="Enter length">
+<label>Width (feet)</label><input id="aw" type="number" min="0" step="any" placeholder="Enter width">
+<button class="calc" onclick="areaCalc()">Calculate Area</button><div class="result" id="ar"></div>
+<small>Rectangular plot calculation. 1 acre = 43,560 sq.ft; 1 kanal = 5,445 sq.ft; 1 marla = 272.25 sq.ft (standard  kanal system).</small></div>
+</section>
+
+<section id="asphalt" class="panel">
+<div class="card"><h2>Asphalt Quantity Calculator</h2>
+<label>Road length (meters)</label><input id="rl" type="number" min="0" step="any">
+<label>Road width (meters)</label><input id="rw" type="number" min="0" step="any">
+<label>Compacted thickness (mm)</label><input id="rt" type="number" min="0" step="any">
+<label>Asphalt density (tonnes/m³)</label><input id="rd" type="number" min="0" step="any" value="2.35">
+<button class="calc" onclick="asphaltCalc()">Calculate Asphalt</button><div class="result" id="rr"></div>
+<small>Weight is estimated using the density entered. Actual mix density should come from the approved job mix formula.</small></div>
+</section>
+
+<section id="concrete" class="panel">
+<div class="card"><h2>Concrete Quantity Calculator</h2>
+<label>Length (feet)</label><input id="cl" type="number" min="0" step="any">
+<label>Width (feet)</label><input id="cw" type="number" min="0" step="any">
+<label>Thickness (inches)</label><input id="ct" type="number" min="0" step="any">
+<button class="calc" onclick="concreteCalc()">Calculate Concrete</button><div class="result" id="cr"></div></div>
+</section>
+
+<section id="brick" class="panel">
+<div class="card"><h2>Brick Wall Calculator</h2>
+<label>Wall length (feet)</label><input id="wl" type="number" min="0" step="any">
+<label>Wall height (feet)</label><input id="wh" type="number" min="0" step="any">
+<label>Wall thickness</label><select id="wt"><option value="9">9 inch wall</option><option value="4.5">4.5 inch wall</option><option value="13.5">13.5 inch wall</option></select>
+<label>Brick rate (bricks per sq.ft for 9 inch wall)</label><input id="br" type="number" min="0" step="any" value="10.5">
+<button class="calc" onclick="brickCalc()">Estimate Bricks</button><div class="result" id="wr"></div>
+<small>Approximate estimate only. Deduct doors/windows separately and confirm local brick dimensions and mortar joints.</small></div>
+</section>
+
+<section id="road" class="panel">
+<div class="card"><h2>Road Level / Cutting-Filling Calculator</h2>
+<label>Existing ground level (m)</label><input id="egl" type="number" step="any" placeholder="e.g. 105.100">
+<label>Finished road level / FRL (m)</label><input id="frl" type="number" step="any" placeholder="e.g. 102.100">
+<button class="calc" onclick="roadCalc()">Calculate Level Difference</button><div class="result" id="roadres"></div>
+<small>Positive difference means cutting; negative difference means filling. This is a level difference only, not a full cross-section earthwork volume.</small></div>
+</section>
+
+<section id="convert" class="panel">
+<div class="card"><h2>Unit Converter</h2>
+<label>Value</label><input id="cv" type="number" step="any" placeholder="Enter value">
+<label>Convert</label><select id="cty">
+<option value="ftm">Feet to meters</option><option value="mft">Meters to feet</option>
+<option value="sqm">Square feet to square meters</option><option value="sqf">Square meters to square feet</option>
+<option value="mm">Millimeters to inches</option><option value="in">Inches to millimeters</option>
+<option value="ac">Square feet to acres</option><option value="kanal">Square feet to kanal</option>
+<option value="marla">Square feet to marla (272.25 sq.ft)</option>
+</select>
+<button class="calc" onclick="convertCalc()">Convert</button><div class="result" id="cvr"></div></div>
+</section>
+<footer>SOHAIL CONSTRUCTION & SURVEYING<br>For field estimates — verify project specifications before execution.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function num(id){return Number($(id).value)}
+function valid(ids){return ids.every(id=>$(id).value!==''&&Number.isFinite(num(id))&&num(id)>=0)}
+function show(id,msg){$(id).style.display='block';$(id).innerHTML=msg}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');$(b.dataset.tab).classList.add('active');
+}));
+function areaCalc(){if(!valid(['al','aw']))return alert('Please enter valid length and width.');
+let a=num('al')*num('aw');show('ar',`Area: ${a.toFixed(2)} sq.ft<br>${(a/10.7639).toFixed(2)} m²<br>${(a/272.25).toFixed(3)} marla<br>${(a/5445).toFixed(3)} kanal<br>${(a/43560).toFixed(4)} acre`)}
+function asphaltCalc(){if(!valid(['rl','rw','rt','rd'])||num('rd')===0)return alert('Please enter valid values.');
+let v=num('rl')*num('rw')*num('rt')/1000,w=v*num('rd');show('rr',`Compacted volume: ${v.toFixed(3)} m³<br>Estimated weight: ${w.toFixed(2)} tonnes<br>Estimated weight: ${(w*1000).toFixed(0)} kg`)}
+function concreteCalc(){if(!valid(['cl','cw','ct']))return alert('Please enter valid dimensions.');
+let v=num('cl')*num('cw')*(num('ct')/12)/35.3147;show('cr',`Concrete volume: ${v.toFixed(3)} m³<br>Concrete volume: ${(v*35.3147).toFixed(2)} cubic feet`)}
+function brickCalc(){if(!valid(['wl','wh','br']))return alert('Please enter valid dimensions.');
+let area=num('wl')*num('wh'),factor=num('br')*(num('wt')/9),n=Math.ceil(area*factor);show('wr',`Wall area: ${area.toFixed(2)} sq.ft<br>Approximate bricks: ${n.toLocaleString()}<br>With 5% wastage: ${Math.ceil(n*1.05).toLocaleString()}`)}
+function roadCalc(){if($('egl').value===''||$('frl').value==='')return alert('Please enter both levels.');
+let d=num('egl')-num('frl');show('roadres',`Level difference: ${Math.abs(d).toFixed(3)} m (${(Math.abs(d)*1000).toFixed(0)} mm)<br>${d>0?'CUTTING required':d<0?'FILLING required':'Existing level matches FRL'}`)}
+function convertCalc(){if($('cv').value==='')return alert('Please enter a value.');
+let v=num('cv'),type=$('cty').value,formulas={ftm:[v*.3048,'meters'],mft:[v/0.3048,'feet'],sqm:[v/10.7639,'m²'],sqf:[v*10.7639,'sq.ft'],mm:[v/25.4,'inches'],in:[v*25.4,'mm'],ac:[v/43560,'acres'],kanal:[v/5445,'kanal'],marla:[v/272.25,'marla']};
+let r=formulas[type];show('cvr',`${r[0].toFixed(4)} ${r[1]}`)}
+</script>
+</body>
+</html>
